@@ -14,7 +14,9 @@ export const getPopularDestinations = async (req, res) => {
         if (!response) {
             return res.status(500).json({ error: 'Failed to fetch popular destinations.' });
         }
-        return res.status(200).json({ destinations: response });
+        return res.status(200).json({ 
+            destinations: response.data
+         });
     } catch (error) {
         console.error('Error fetching popular destinations:', error);
         return res.status(500).json({ error: 'An error occurred while fetching popular destinations.' });
