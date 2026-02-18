@@ -1,5 +1,5 @@
 /**
- * Controller for handling popular destinations logic.
+ * Controller for handling popular destinations logic in badges of stepper form.
  */
 import { destinationPrompt } from '../prompts.js';
 import { getCachedGeminiResponse } from '../utils/getCachedGeminiResponse.utils.js';
@@ -9,7 +9,7 @@ export const getPopularDestinations = async (req, res) => {
     const prompt = destinationPrompt;
 
     try {
-        const response = await getCachedGeminiResponse(cacheKey, prompt);
+        const response = await getCachedGeminiResponse(cacheKey, prompt, 604800); // Cache for 7 days (in seconds)
 
         if (!response) {
             return res.status(500).json({ error: 'Failed to fetch popular destinations.' });
