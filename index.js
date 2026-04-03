@@ -1,7 +1,6 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import geminiRoutes from './routes/geminiAPI.js';
 import popularDestinations from './routes/popular-destinations.route.js';
 import topDestinations  from "./routes/top-destinations.js";
 
@@ -26,10 +25,9 @@ app.use((err, req, res, next) => {
   });
 });
 
-
-app.use('/api/gemini', geminiRoutes);
 app.use('/api/ai', popularDestinations);
 app.use('/api/fs', topDestinations);
+app.use('/api/ai', topDestinations);
 
 const PORT = process.env.PORT;
 app.listen(PORT, () => {
