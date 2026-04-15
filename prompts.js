@@ -25,7 +25,7 @@ Inputs:
 - Duration (days): ${days}
 - Number of travelers: ${travelers}
 - Trip type: ${tripType}
-- Interests: ${interests.join(", ") || "Not specified"}
+- Interests: ${interests.join(', ') || 'Not specified'}
 
 Guidelines:
 - Assume moderate comfort (not luxury, not backpacking)

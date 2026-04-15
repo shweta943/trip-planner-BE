@@ -1,8 +1,8 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import popularDestinations from './routes/popular-destinations.route.js';
 import topDestinations  from "./routes/top-destinations.js";
+import aiRoutes from "./routes/ai.routes.js";
 
 dotenv.config();
 const app = express();
@@ -25,9 +25,8 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.use('/api/ai', popularDestinations);
 app.use('/api/fs', topDestinations);
-app.use('/api/ai', topDestinations);
+app.use('/api/ai', aiRoutes);
 
 const PORT = process.env.PORT;
 app.listen(PORT, () => {
