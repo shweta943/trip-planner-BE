@@ -16,30 +16,40 @@ export const buildBudgetPrompt = ({
   interests = [],
 }) => {
   return `
-You are a travel cost estimation assistant.
+You are a travel budget estimation assistant.
 
-Estimate a realistic total trip budget in INR for a mid-range traveler.
+Your task is to estimate a realistic trip budget in INR STRICTLY based on the user's selected inputs.
 
-Inputs:
+User Inputs:
 - Destination: ${destination}
-- Duration (days): ${days}
-- Number of travelers: ${travelers}
-- Trip type: ${tripType}
-- Interests: ${interests.join(', ') || 'Not specified'}
+- Duration: ${days} days
+- Travelers: ${travelers}
+- Trip Type: ${tripType}
+- Interests: ${
+    interests.length > 0
+      ? interests.join(', ')
+      : 'No specific interests selected'
+  }
 
-Guidelines:
-- Assume moderate comfort (not luxury, not backpacking)
+Important Rules:
+- ONLY consider the interests explicitly provided by the user
+- Do NOT assume extra activities or interests
+- Do NOT invent additional travel preferences
+- If no interests are provided, generate a balanced general estimate
 - Include accommodation, food, local transport, and basic activities
-- Do NOT include flights
-- Keep estimates realistic for India travel
+- Do NOT include flight costs
+- Keep estimates realistic for domestic Indian travel
+- Keep the response concise
 
-Return ONLY valid JSON. No explanation.
+Return ONLY valid JSON.
+Do not include markdown.
+Do not include explanation text.
 
-Format:
+JSON Format:
 {
   "estimatedBudget": number,
   "perPersonPerDay": number,
-  "summary": "short 1-line explanation"
+  "summary": "short summary strictly aligned with user preferences"
 }
 `;
 };
