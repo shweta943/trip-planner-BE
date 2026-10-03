@@ -17,6 +17,8 @@ app.get("/", (req, res) => {
   res.send("Trip Planner Backend is running");
 });
 
+app.use('/api/fs', topDestinations);
+app.use('/api/ai', aiRoutes);
 // Error handler
 app.use((err, req, res, next) => {
   console.error('Error:', err);
@@ -24,9 +26,6 @@ app.use((err, req, res, next) => {
     error: err.message || 'Internal server error',
   });
 });
-
-app.use('/api/fs', topDestinations);
-app.use('/api/ai', aiRoutes);
 
 const PORT = process.env.PORT;
 app.listen(PORT, () => {
