@@ -5,8 +5,8 @@
     "dotenv": "^17.0.0",
     "express": "^5.1.0",
     "express-rate-limit": "^8.2.1",
-    "firebase": "^12.2.1",
     "firebase-admin": "^13.4.0",
+    "mongoose": "^9.11.2",
     "node-cache": "^5.1.2",
     "unsplash-js": "^7.0.20"
   },
@@ -24,7 +24,8 @@
     "dev": "nodemon index.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test": "node --test"
   },
   "type": "module"
 }

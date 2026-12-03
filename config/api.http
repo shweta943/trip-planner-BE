@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:5001
+# Replace this placeholder locally with a fresh Firebase ID token. Do not commit a real token.
+@firebaseIdToken = REPLACE_WITH_FIREBASE_ID_TOKEN
+@tripId = REPLACE_WITH_ID_FROM_CREATE_RESPONSE
+
+### Protected endpoint rejects missing authentication
+POST {{baseUrl}}/api/trips
+Content-Type: application/json
+
+{}
+
+### Protected endpoint rejects an invalid payload
+POST {{baseUrl}}/api/trips
+Authorization: Bearer {{firebaseIdToken}}
+Content-Type: application/json
+
+{}
+
+### Create a trip in trip_planner_dev
+# Expected: 201, then copy response.trip.id into @tripId above.
+POST {{baseUrl}}/api/trips
+Authorization: Bearer {{firebaseIdToken}}
+Content-Type: application/json
+
+{
+  "destination": "Pune",
+  "startDate": "2026-12-20",
+  "endDate": "2026-12-23",
+  "travelers": 2,
+  "tripType": "couple",
+  "budget": 18000,
+  "interests": ["food", "culture"],
+  "vibe": "relaxed"
+}
+
+### Retrieve the created trip as the same user
+GET {{baseUrl}}/api/trips/{{tripId}}
+Authorization: Bearer {{firebaseIdToken}}
+
+### Unknown or another user's trip should return 404
+GET {{baseUrl}}/api/trips/000000000000000000000000
+Authorization: Bearer {{firebaseIdToken}}
