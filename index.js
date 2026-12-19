@@ -8,11 +8,28 @@ import { connectDB } from './config/database.js';
 dotenv.config();
 const app = express();
 
-app.use(
-  cors({
-    origin: process.env.CORS_ORIGIN,
-  })
-);
+const configuredOrigins = (process.env.CORS_ORIGIN ?? '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const isAllowedOrigin = (origin, callback) => {
+  const isLocalDevelopmentOrigin =
+    process.env.NODE_ENV === 'development' &&
+    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin ?? '');
+
+  if (
+    !origin ||
+    configuredOrigins.includes(origin) ||
+    isLocalDevelopmentOrigin
+  ) {
+    return callback(null, true);
+  }
+
+  return callback(new Error('Origin is not allowed by CORS.'));
+};
+
+app.use(cors({ origin: isAllowedOrigin }));
 
 app.use(express.json());
 
